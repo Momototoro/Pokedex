@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="d0382012-ef7d-4695-902b-2c1337daa5bf" name="Pokedex">
+        <fileTransfer rootFolder="/var/www/pokedex" accessType="SFTP" host="10.101.105.165" port="22" sshConfigId="aee9621e-ce44-469d-bf18-5151faa1ad34" sshConfig="momo@10.101.105.165:22 password">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" keepAliveTimeout="0" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+    </option>
+  </component>
+</project>
