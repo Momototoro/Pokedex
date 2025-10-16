@@ -1,6 +1,6 @@
 <?php
 
-$pokemon = findById('pokedex', $id);
+$pokemon = find_by_id('pokemon', (int) $id);
 
 ?>
 
@@ -17,7 +17,7 @@ $pokemon = findById('pokedex', $id);
 <ul>
     <li>ID: <?= htmlspecialchars($pokemon['id']) ?></li>
     <li>Name: <?= htmlspecialchars($pokemon['name']) ?></li>
-    <li>Caught?: <?= $pokemon['caught'] ? 'Ja' : 'Nein' ?></li>
+    <li>Caught?: <?= $pokemon['caught'] ? 'Yes' : 'No' ?></li>
     <li>Type: <?= htmlspecialchars($pokemon['type']) ?></li>
     <li>Second type: <?= htmlspecialchars($pokemon['type2']) ?></li>
 </ul>

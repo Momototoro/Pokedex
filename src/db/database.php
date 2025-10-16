@@ -25,31 +25,28 @@ function delete(string $tablename, int $id): void {
     $stmt->bindParam(":id", $id);
     $stmt->execute();
 }
-function insert(string $tablename, array $data): int {
+function insert(string $tablename, array $data): int
+{
     $conn = dbcon();
     $column = get_column($tablename, $conn);
-    $a_string = "";
-    $b_string = "";
-    foreach ($column as $item) {
-        $a_string .= "," . $item;
-        $b_string .= ", :" . $item;
-    }
-    $a_string = str_replace(', id, ', '', $a_string);
-    $b_string = str_replace(', :id, ', '', $b_string);
-    $sql = "INSERT INTO $tablename ($a_string) VALUES ($b_string)";
 
-    $array_diff = array_diff($column, array_keys($data));
+    $columns_wo_id = array_filter($column, fn($col) => $col !== 'id');
 
+    $c_string = implode(", ", $columns_wo_id);
+    $b_string = ":" . implode(", :", $columns_wo_id);
+
+    $sql = "INSERT INTO $tablename ($c_string) VALUES ($b_string)";
+
+    $array_diff = array_diff($columns_wo_id, array_keys($data));
     foreach ($array_diff as $missing) {
-        if ($missing == "id") {
-            continue;
-        }
         $data[$missing] = 0;
     }
+
     $stmt = $conn->prepare($sql);
     $stmt->execute($data);
     return (int)$conn->lastInsertId();
 }
+
 function update(string $tablename, array $data, int $id): bool {
     $conn = dbcon();
     $update_string = "";

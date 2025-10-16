@@ -1,4 +1,4 @@
 <?php
-remove("pokedex", $id);
-header("Location: " . DOMAIN . "/pokemon/read/");
+delete("pokemon", $id);
+header("Location:/pokemon/read/");
 exit();

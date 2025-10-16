@@ -36,7 +36,13 @@ function createTable(array $data, array|false $ueberschrifeten = false, string $
     $string .= "</table>";
     return $string;
 }
-$array = findAll('pokedex');
+$array = find_all('pokemon');
+$array = find_all('pokemon');
+if ($array === false) {
+    echo "Datenbankfehler oder keine Daten gefunden.";
+} elseif (empty($array)) {
+    echo "Keine Einträge in der Tabelle.";
+}
 
 ?>
 

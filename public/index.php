@@ -1,5 +1,5 @@
 <?php
-require_once "../config/config.php";
+require_once "../config/loader.php";
 
 $request = explode('/', $_SERVER['REQUEST_URI']);
 
@@ -21,6 +21,9 @@ elseif ($table === "pokemon" and $method === "update") {
 }
 elseif ($table === "pokemon" and $method === "read") {
     require_once "../src/pokemon/read.php";
+}
+elseif ($table === "pokemon" and $method === "detail") {
+    require_once "../src/pokemon/detail.php";
 }
 else {
     require_once "../view/404.html";
