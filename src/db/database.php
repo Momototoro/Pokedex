@@ -41,9 +41,12 @@ function insert(string $tablename, array $data): int
     foreach ($array_diff as $missing) {
         $data[$missing] = 0;
     }
+    var_dump($sql);
+    var_dump($data);
 
     $stmt = $conn->prepare($sql);
     $stmt->execute($data);
+
     return (int)$conn->lastInsertId();
 }
 
@@ -75,4 +78,16 @@ function change_data(array $column, array &$data):void {
         }
         $data[$missing]= 0;
     }
+}
+function get_types() {
+    $conn = dbcon();
+// 1) Typen aus Datenbank laden
+    $types = [];
+    $stmt = $conn->query("SELECT id, name FROM types ORDER BY name");
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $types[] = $row; // Array [ ['id'=>1, 'name'=>'bug'], ... ]
+    }
+    return $types;
+    var_dump();
+
 }

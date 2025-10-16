@@ -1,6 +1,11 @@
 <?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
 $pokemon = find_by_id('pokemon', (int) $id);
+$type = find_by_id("types", $pokemon["type_id"]);
+$second_type = find_by_id("types", $pokemon["second_type_id"]);
 
 ?>
 
@@ -18,8 +23,8 @@ $pokemon = find_by_id('pokemon', (int) $id);
     <li>ID: <?= htmlspecialchars($pokemon['id']) ?></li>
     <li>Name: <?= htmlspecialchars($pokemon['name']) ?></li>
     <li>Caught?: <?= $pokemon['caught'] ? 'Yes' : 'No' ?></li>
-    <li>Type: <?= htmlspecialchars($pokemon['type']) ?></li>
-    <li>Second type: <?= htmlspecialchars($pokemon['type2']) ?></li>
+    <li>Type: <?= htmlspecialchars($type["name"]) ?></li>
+    <li>Second type: <?= htmlspecialchars($second_type["name"]) ?></li>
 </ul>
 <a href="/pokemon/delete/<?= $pokemon['id'] ?>">Delete</a>
 <br>

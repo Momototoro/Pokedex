@@ -1,6 +1,14 @@
 <?php
-function createTable(array $data, array|false $ueberschrifeten = false, string $farbe_1 = 'F5D2D2', string $farbe_2 = 'BDE3C3'): string
-{
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+function createTable(array $data, array|false $ueberschrifeten = false, string $farbe_1 = 'F5D2D2', string $farbe_2 = 'BDE3C3'): string {
+    $types_list = get_types();
+    $types = [];
+    foreach ($types_list as $type) {
+        $types[$type["id"]] =ucfirst($type["name"]);
+    }
     $string = "<table>";
     $string .= "<tr>";
     foreach ($data[0] as $key => $value) {
@@ -27,18 +35,28 @@ function createTable(array $data, array|false $ueberschrifeten = false, string $
                 } else {
                     $string .= '✔️';
                 }
-            }else{
-                $string .= $item;
+            }
+            elseif ($key === "type_id" || $key === "second_type_id") {
+                if (empty($item)) {
+                    $string .= '';
+                }
+                else {
+                    $string .= htmlspecialchars($types[$item] ?? 'Unbekannt');
+                }
+            }
+            else{
+                $string .= htmlspecialchars((string)$item);
             }
             $string .= "</td>";
         }
+        $string .= "</tr>";
     }
     $string .= "</table>";
     return $string;
 }
 $array = find_all('pokemon');
 $array = find_all('pokemon');
-if ($array === false) {
+if ($array == false) {
     echo "Datenbankfehler oder keine Daten gefunden.";
 } elseif (empty($array)) {
     echo "Keine Einträge in der Tabelle.";
