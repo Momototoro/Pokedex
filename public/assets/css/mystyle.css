@@ -32,11 +32,23 @@ a {
     color: #ff3333;
     text-decoration: none;
 }
-a:hover {
-    text-decoration: underline;
-}
 
 /* Tabellenstil */
+/* Container für die Tabelle, zentriert und mit maximaler Breite */
+.table-container {
+    max-width: 900px;          /* max. Breite */
+    margin: 0 auto;            /* horizontal zentrieren */
+    padding: 20px;             /* Abstand innen */
+    background-color: #111;    /* Hintergrundfarbe passend zum Thema */
+    box-shadow: 0 2px 12px rgba(255,0,0,0.3);
+    border-radius: 8px;        /* optional: abgerundete Ecken */
+}
+
+/* Tabelle nicht mehr 100% breit, sondern passt sich dem Container an */
+.table-container table {
+    width: 100%;
+}
+
 table {
     border-collapse: collapse;
     width: 100%;
@@ -160,7 +172,7 @@ input[type="text"]:focus {
 input[type="checkbox"] {
     width: 20px;
     height: 20px;
-    margin-top: 25px;
+    margin-top: 5px;
     cursor: pointer;
     vertical-align: middle;
     accent-color: #ff3333;

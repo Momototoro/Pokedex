@@ -14,7 +14,7 @@ function find_by_id(string $tablename, int $id): array {
     $conn = dbcon();
     $sql = "SELECT * FROM $tablename WHERE id= :id";
     $stmt = $conn->prepare($sql);
-    $stmt->bindParam(":id", $id);
+    $stmt->bindParam(":id", $id, PDO::PARAM_INT);
     $stmt->execute();
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }

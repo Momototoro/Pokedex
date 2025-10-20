@@ -9,8 +9,10 @@ function createTable(array $data, array|false $ueberschrifeten = false, string $
     foreach ($types_list as $type) {
         $types[$type["id"]] =ucfirst($type["name"]);
     }
-    $string = "<table>";
+    $string = "<div class='table-container'>";
+    $string .= "<table>";
     $string .= "<tr>";
+    $string .= "<th>Bild</th>";
     foreach ($data[0] as $key => $value) {
         $string .= "<th>";
         $string .= "$key";
@@ -26,7 +28,11 @@ function createTable(array $data, array|false $ueberschrifeten = false, string $
             $color = $farbe_2;
         }
         $id = $user['id'];
+
         $string .= "<tr style='cursor: pointer;' onclick=\"window.location='/pokemon/detail/$id'\">";
+
+        $imgSrc = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/$id.png";
+        $string .= "<td><img src='$imgSrc' alt='Pokémon $id' class='pokemon-img' loading='lazy'></td>";
         foreach ($user as $key => $item) {
             $string .= "<td>";
             if ($key === 'caught') {
@@ -52,6 +58,7 @@ function createTable(array $data, array|false $ueberschrifeten = false, string $
         $string .= "</tr>";
     }
     $string .= "</table>";
+    $string .= "</div>";
     return $string;
 }
 $array = find_all('pokemon');
@@ -61,23 +68,8 @@ if ($array == false) {
 } elseif (empty($array)) {
     echo "Keine Einträge in der Tabelle.";
 }
-
+require_once "../view/pokemon/read.php";
 ?>
 
 
-<!doctype html>
-<html lang='en'>
-<head>
-    <meta charset='UTF-8'>
-    <meta name='viewport'
-          content='width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0'>
-    <meta http-equiv='X-UA-Compatible' content='ie=edge'>
-    <link rel='stylesheet' href='http://www.pokedex.moritz.web.bbq/assets/css/mystyle.css'>
-    <title>Document</title>
-</head>
-<body>
-<?= createTable($array) ?>
-<br>
-<a href="http://www.pokedex.moritz.web.bbq/">Zurück zur Übersicht</a>
-</body>
-</html>
+

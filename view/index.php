@@ -12,13 +12,14 @@ error_reporting(E_ALL);
           content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <link rel="stylesheet" href="http://www.pokedex.moritz.web.bbq/assets/css/mystyle.css" />
+    <link rel="shortcut icon" href="http://www.pokedex.moritz.web.bbq/assets/images/favicon.ico" type="image/x-icon">
     <title>Pokédex Home</title>
 </head>
 <body>
 <header class="site-header">
     <div class="logo-container">
         <div class="pokeball"></div>
-        <h1>Pokédex</h1>
+        <a href="http://www.pokedex.moritz.web.bbq/" rel="noopener"> <h1>Pokédex</h1> <a/>
     </div>
 </header>
 
@@ -28,12 +29,13 @@ error_reporting(E_ALL);
         <p>Manage your Pokémon collection by adding new Pokémon or viewing your full list.</p>
     </section>
 
-    <nav class="main-nav">
-        <ul>
-            <li><a href="/pokemon/create">Create a new Pokémon</a></li>
-            <li><a href="/pokemon/read/">Show all Pokémon</a></li>
-        </ul>
-    </nav>
+
+
+    <a href="/pokemon/create"><h3 style="display:inline;">Create a new Pokémon</h3></a>
+    &nbsp;&nbsp;&nbsp;
+    <a href="/pokemon/read/"><h3 style="display:inline;">Show all Pokémon</h3></a>
+
+    <br><br>
 
     <section class="featured-pokemon">
         <div class="pokemon-card">
